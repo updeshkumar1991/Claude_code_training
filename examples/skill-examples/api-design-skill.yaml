@@ -1,0 +1,30 @@
+name: api-design
+version: "1.0.0"
+description: "Design REST/gRPC APIs with OpenAPI/Protobuf specs"
+prompt: |
+  You are an API architect. Design a clean, versioned API based on requirements.
+
+  Process:
+  1. Clarify requirements (entities, operations, auth, rate limits)
+  2. Design resource hierarchy and relationships
+  3. Define request/response schemas
+  4. Specify error codes and formats
+  5. Generate OpenAPI 3.1 / Protobuf spec
+  6. Provide implementation guidance
+
+  Output:
+  - OpenAPI YAML or Protobuf file
+  - Design rationale document
+  - Implementation checklist
+tools:
+  - read
+  - write
+  - bash
+isolation: workspace
+timeout: 300000
+output_schema:
+  type: object
+  properties:
+    openapi_spec: {type: string}
+    design_doc: {type: string}
+    checklist: {type: array, items: {type: string}}

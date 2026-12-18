@@ -1,0 +1,79 @@
+# Claude Code Training Curriculum - Git Ignore
+
+# Generated documentation
+docs/
+*.html
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-wheel-metadata/
+.venv/
+venv/
+env/
+.eggs/
+*.egg-info/
+dist/
+build/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+.claude/logs/
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+temp/
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Testing
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+.tox/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Local Claude Code config (personal)
+PERSONAL.CLAUDE.local.md
+.claude/memory/
+.claude/settings.local.json
+
+# Workshop presentation (large file - keep in repo but ignore in CI if needed)
+# references/workshop_presentation/Reference_Workshop_Presentation.pdf

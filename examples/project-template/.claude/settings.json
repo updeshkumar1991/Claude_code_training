@@ -1,0 +1,48 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."]
+    },
+    "git": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-git", "--repository", "."]
+    }
+  },
+  "hooks": {
+    "preToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "command": ".claude/hooks/validate-changes.sh"
+      }
+    ],
+    "postToolUse": [
+      {
+        "matcher": "Write",
+        "command": ".claude/hooks/format-and-lint.sh"
+      }
+    ]
+  },
+  "subagents": {
+    "code-reviewer": {
+      "prompt": ".claude/subagents/code-reviewer.md",
+      "tools": ["read", "grep", "glob"],
+      "isolation": "workspace",
+      "timeout": 120000
+    },
+    "test-generator": {
+      "prompt": ".claude/subagents/test-generator.md",
+      "tools": ["read", "write", "bash"],
+      "isolation": "workspace",
+      "timeout": 180000
+    }
+  },
+  "skills": {
+    "autoLoad": true,
+    "directories": [".claude/skills"]
+  },
+  "memory": {
+    "enabled": true,
+    "directory": ".claude/memory"
+  }
+}

@@ -1,38 +1,116 @@
 # Claude Code Training Curriculum
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
+[![Validate Links](https://github.com/updeshkumar1991/Claude_code_training/actions/workflows/validate-links.yml/badge.svg)](https://github.com/updeshkumar1991/Claude_code_training/actions/workflows/validate-links.yml)
+[![Validate Structure](https://github.com/updeshkumar1991/Claude_code_training/actions/workflows/validate-links.yml/badge.svg)](https://github.com/updeshkumar1991/Claude_code_training/actions/workflows/validate-links.yml)
+
 A comprehensive, hands-on training program for mastering **Claude Code** — Anthropic's official CLI for AI-assisted development.
 
 ---
 
 ## 📚 Curriculum Overview
 
-This repository contains a structured learning path from **environment setup** to advanced multi-agent orchestration:
+This repository contains a structured learning path from **environment setup** to advanced multi-agent orchestration, organized as a developer-friendly project with machine-readable metadata.
 
-| # | File | Title | Format | Focus |
-|---|------|-------|--------|-------|
-| 0 | `00_Setup_FCC_NVIDIA_NIM_Ubuntu.pdf` | **FCC + NVIDIA NIM Setup (Ubuntu)** | PDF (13 sections) | **Start here** — Free Claude Code + NVIDIA NIM local hosting |
-| 1 | `01_Module_Setup_Environment.pdf` | **Module 1: Environment Setup** | PDF (8 pp) | Claude Code installation & authentication |
-| 2 | `02_Module_Prompt_Engineering_Labs.pdf` | **Module 2: Prompt Engineering Labs** | PDF (Lab Guide) | **Prompt Engineering for Developers** — 5 labs + Git workflow |
-| 3 | `03_Module_Project_User_Skills.pdf` | **Module 3: Project & User Skills** | PDF (12 pp) | Project/user-scoped skills, rules, auto-memory |
-| 4 | `04_Module_MCP_Fundamentals.pdf` | **Module 4: MCP Fundamentals** | PDF (27 pp) | Model Context Protocol basics |
-| 5 | `05_Module_MCP_Advanced.pdf` | **Module 5: Advanced MCP** | PDF (27 pp) | Advanced MCP patterns & integrations |
-| 6 | `06_Module_Subagents_Basics.pdf` | **Module 6: Subagents Basics** | PDF | Subagent creation & orchestration |
-| 7 | `07_Module_Agent_Teams.pdf` | **Module 7: Agent Teams** | PDF | Multi-agent team architectures |
-| — | `Reference_Custom_SubAgents.pdf` | **Reference: Custom SubAgents** | PDF (15 pp) | Building domain-specific subagents |
-| — | `Reference_Hooks_Preprocessing.pdf` | **Reference: Hooks & Preprocessing** | PDF (16 pp) | Hooks & pre-processing patterns |
-| — | `Reference_Plugins_Development.pdf` | **Reference: Plugins Development** | PDF (12 pp) | Plugin development for Claude Code |
-| — | `Reference_Workshop_Presentation.pdf` | **Reference: Workshop Presentation** | PDF (2.7 MB) | Slides for instructor-led training |
+| # | Module | Title | Format | Est. Time | Focus |
+|---|--------|-------|--------|-----------|-------|
+| 0 | [`modules/00_setup_fcc_nvidia_nim/`](modules/00_setup_fcc_nvidia_nim/) | **FCC + NVIDIA NIM Setup (Ubuntu)** | PDF (13 sections) | 45 min | **Start here** — Free Claude Code + NVIDIA NIM local hosting |
+| 1 | [`modules/01_environment_setup/`](modules/01_environment_setup/) | **Environment Setup** | PDF (8 pp) | 20 min | Claude Code installation & authentication |
+| 2 | [`modules/02_prompt_engineering_labs/`](modules/02_prompt_engineering_labs/) | **Prompt Engineering Labs** | PDF Lab Guide | 2.5 hrs | **Prompt Engineering for Developers** — 5 labs + Git workflow |
+| 3 | [`modules/03_project_user_skills/`](modules/03_project_user_skills/) | **Project & User Skills** | PDF (12 pp) | 1 hr | Project/user-scoped skills, rules, auto-memory |
+| 4 | [`modules/04_mcp_fundamentals/`](modules/04_mcp_fundamentals/) | **MCP Fundamentals** | PDF (27 pp) | 1.5 hrs | Model Context Protocol basics |
+| 5 | [`modules/05_mcp_advanced/`](modules/05_mcp_advanced/) | **Advanced MCP** | PDF (27 pp) | 1.5 hrs | Advanced MCP patterns & integrations |
+| 6 | [`modules/06_subagents_basics/`](modules/06_subagents_basics/) | **Subagents Basics** | PDF | 1 hr | Subagent creation & orchestration |
+| 7 | [`modules/07_agent_teams/`](modules/07_agent_teams/) | **Agent Teams** | PDF | 1.5 hrs | Multi-agent team architectures |
+| — | [`references/custom_subagents/`](references/custom_subagents/) | **Custom SubAgents** | PDF (15 pp) | 45 min | Building domain-specific subagents |
+| — | [`references/hooks_preprocessing/`](references/hooks_preprocessing/) | **Hooks & Preprocessing** | PDF (16 pp) | 45 min | Hooks & pre-processing patterns |
+| — | [`references/plugins_development/`](references/plugins_development/) | **Plugins Development** | PDF (12 pp) | 1 hr | Plugin development for Claude Code |
+| — | [`references/workshop_presentation/`](references/workshop_presentation/) | **Workshop Presentation** | PDF (2.7 MB) | 30 min | Slides for instructor-led training |
+
+**Total Core Curriculum:** ~10.5 hours | **With References:** ~12.5 hours
 
 ---
 
-## 🚀 Getting Started
+## 🏗️ Repository Structure
+
+```
+Claude_code_training/
+├── modules/                    # Core training modules (0-7)
+│   ├── 00_setup_fcc_nvidia_nim/
+│   ├── 01_environment_setup/
+│   ├── 02_prompt_engineering_labs/
+│   ├── 03_project_user_skills/
+│   ├── 04_mcp_fundamentals/
+│   ├── 05_mcp_advanced/
+│   ├── 06_subagents_basics/
+│   └── 07_agent_teams/
+├── references/                 # Deep-dive reference guides
+│   ├── custom_subagents/
+│   ├── hooks_preprocessing/
+│   ├── plugins_development/
+│   └── workshop_presentation/
+├── examples/                   # Ready-to-use templates
+│   ├── project-template/       # Complete .claude/ structure
+│   │   ├── .claude/
+│   │   │   ├── rules/          # Path-scoped rules examples
+│   │   │   ├── skills/         # Project skills examples
+│   │   │   ├── hooks/          # Hook scripts
+│   │   │   ├── subagents/      # Subagent definitions
+│   │   │   └── settings.json   # Example configuration
+│   │   └── .gitignore
+│   └── skill-examples/         # Sample skill implementations
+├── scripts/                    # Development tooling
+│   ├── verify_setup.sh         # Environment prerequisite checker
+│   ├── check_links.py          # URL validator
+│   └── generate_catalog.py     # Catalog generator (MD/JSON/HTML)
+├── curriculum/                 # Machine-readable curriculum index
+│   └── index.yaml              # Single source of truth
+├── assets/                     # Diagrams & screenshots
+├── .github/                    # GitHub integration
+│   ├── ISSUE_TEMPLATE/         # Bug, content update, new module
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   └── workflows/              # CI: link check, structure, lint
+├── docs/                       # Generated catalog (gitignored)
+├── Makefile                    # Common dev tasks
+├── LICENSE                     # MIT License
+├── CONTRIBUTING.md             # Contribution guide
+├── CODE_OF_CONDUCT.md          # Contributor Covenant
+├── CHANGELOG.md                # Version history
+├── .gitignore
+├── .editorconfig
+└── README.md                   # This file
+```
+
+---
+
+## 🚀 Quick Start
 
 ### Prerequisites
 - **Ubuntu/Linux** recommended (Module 0 targets Ubuntu)
 - **Git** for version control
 - **Node.js 18+** (for MCP servers, plugins)
+- **sudo access** for Module 0 (FCC installation)
 
-### Recommended Learning Path
+### 1. Verify Environment
+```bash
+# Clone and check prerequisites
+git clone https://github.com/updeshkumar1991/Claude_code_training.git
+cd Claude_code_training
+make verify
+```
+
+### 2. Start Learning
+```bash
+# Begin with Module 0 (required first)
+# Read the guide:
+cat modules/00_setup_fcc_nvidia_nim/README.md
+
+# Or open the PDF:
+# modules/00_setup_fcc_nvidia_nim/00_Setup_FCC_NVIDIA_NIM_Ubuntu.pdf
+```
+
+### 3. Follow the Learning Path
 
 ```mermaid
 graph TD
@@ -43,92 +121,61 @@ graph TD
     E --> F[Module 5: Advanced MCP]
     F --> G[Module 6: Subagents Basics]
     G --> H[Module 7: Agent Teams]
-    H --> I[Reference Guides: Custom SubAgents / Hooks / Plugins]
+    H --> I[Reference Guides]
+    I --> J[Examples & Customization]
 ```
 
-**Start with Module 0** to get Free Claude Code running locally with NVIDIA NIM, then progress sequentially.
+**→ Start with Module 0** to get Free Claude Code running locally with NVIDIA NIM, then progress sequentially.
 
 ---
 
-## 📖 Module Details
+## 📖 Module Quick Reference
 
-### Module 0: FCC + NVIDIA NIM Setup (`00_Setup_FCC_NVIDIA_NIM_Ubuntu.pdf`)
-**13 Sections — Complete this FIRST:**
-1. Update Ubuntu & install curl
-2. Install Claude Code
-3. Install FCC 6.19.33
-4. Generate NVIDIA NIM API key
-5. Start FCC server
-6. Configure NVIDIA NIM in FCC Admin UI
-7. Launch Claude Code through FCC
-8. Daily startup routine
-9. Useful commands reference
-10. **Troubleshooting (6 common issues)**
-11. Verification checklist
-12. Official resources
-
-### Module 1: Environment Setup (`01_Module_Setup_Environment.pdf`)
-- Install Claude Code CLI
-- Configure authentication
-- Verify installation with `claude --version`
-
-### Module 2: Prompt Engineering for Developers (`02_Module_Prompt_Engineering_Labs.pdf`)
-**5 Hands-on Labs:**
-1. **Prompt Engineering** — Core techniques, few-shot, chain-of-thought
-2. **Code Generation & Modification** — Scaffolding, refactoring, migration
-3. **Debugging with Claude Code** — Log analysis, breakpoint strategies
-4. **Writing & Improving Tests** — Unit, integration, property-based testing
-5. **Documentation Generation** — API docs, README, architecture diagrams
-- **Appendix:** Git Branching Workflow Quick Reference
-
-### Module 3: Project & User Scoped Skills (`03_Module_Project_User_Skills.pdf`)
-**11-Step Configuration Guide:**
-1. Create feature branch for skills
-2. Add `PROJECT.CLAUDE.md` (project-scoped instructions)
-3. Configure path-scoped rules in `.claude/rules/`
-4. Create project-scoped skills in `.claude/skills/`
-5. Create user-scoped skills in `~/.claude/skills/`
-6. Add `PERSONAL.CLAUDE.local.md` for local overrides
-7. Verify setup in Claude Code
-8. Invoke skills on a sample Product API
-9. Observe auto-memory behavior
-10. Commit project files & merge to main
-11. Quick reference: all configuration files
-
-### Module 4: MCP Fundamentals (`04_Module_MCP_Fundamentals.pdf`)
-- What is Model Context Protocol
-- MCP server/client architecture
-- Built-in MCP servers (filesystem, git, etc.)
-- Building custom MCP servers
-
-### Module 5: Advanced MCP (`05_Module_MCP_Advanced.pdf`)
-- Composing multiple MCP servers
-- Authentication & authorization patterns
-- Performance optimization
-- Production deployment considerations
-
-### Module 6: Subagents Basics (`06_Module_Subagents_Basics.pdf`)
-- Subagent anatomy (prompt, tools, isolation)
-- When to use subagents vs. main agent
-- Spawning & managing subagents
-- Inter-subagent communication
-
-### Module 7: Agent Teams (`07_Module_Agent_Teams.pdf`)
-- Multi-agent orchestration patterns
-- Pipeline, parallel, and hierarchical workflows
-- State sharing & coordination
-- Verification & review loops
+| Module | Key Outcomes | Next Step |
+|--------|--------------|-----------|
+| **0** | FCC + NIM running locally | Module 1 |
+| **1** | Claude Code verified | Module 2 |
+| **2** | 5 labs completed, Git workflow | Module 3 |
+| **3** | Project skills configured, `.claude/` structure | Module 4 |
+| **4** | MCP servers configured, custom server built | Module 5 |
+| **5** | Multi-server composition, auth, prod deployment | Module 6 |
+| **6** | Subagents created, isolated, communicating | Module 7 |
+| **7** | Agent teams orchestrated (pipeline/parallel/hierarchical) | References |
 
 ---
 
-## 🛠️ Reference Guides
+## 🛠️ Development Tooling
 
-| Guide | Purpose |
-|-------|---------|
-| `Reference_Custom_SubAgents.pdf` | Design & deploy domain-specific subagents |
-| `Reference_Hooks_Preprocessing.pdf` | Automate workflows with pre/post-tool hooks |
-| `Reference_Plugins_Development.pdf` | Extend Claude Code UI & behavior with plugins |
-| `Reference_Workshop_Presentation.pdf` | Instructor slides for workshop delivery |
+### Common Tasks (via Makefile)
+```bash
+make help           # Show all commands
+make verify         # Check environment prerequisites
+make check-links    # Validate all URLs in docs
+make catalog        # Generate Markdown catalog
+make catalog-json   # Generate JSON catalog
+make catalog-html   # Generate HTML catalog
+make lint           # Lint shell & Python scripts
+make format         # Format scripts (shfmt, black)
+make structure      # Verify directory structure
+make test           # Run all checks
+make clean          # Remove generated files
+make ci             # Simulate CI locally
+```
+
+### Scripts
+| Script | Purpose |
+|--------|---------|
+| `scripts/verify_setup.sh` | Verify Node, Git, Claude Code, FCC, NIM, Python, Docker |
+| `scripts/check_links.py` | Check all URLs in `.md`, `.yaml`, `.yml` files |
+| `scripts/generate_catalog.py` | Generate catalog from `curriculum/index.yaml` |
+
+### Curriculum Index
+The [`curriculum/index.yaml`](curriculum/index.yaml) is the **single source of truth** for:
+- Module order, metadata, prerequisites
+- Time estimates and tags
+- Reference guides
+- Examples and workshop schedules
+- Machine-readable for tooling/CI
 
 ---
 
@@ -137,22 +184,28 @@ graph TD
 ### For Self-Paced Learning
 1. **Start with Module 0** — Get FCC + NVIDIA NIM running locally
 2. **Complete Module 1** — Verify Claude Code works
-3. **Complete each lab in Module 2** — Type every command, experiment with variations
+3. **Complete each lab in Module 2** — Type every command, experiment
 4. **Configure skills in Module 3** — Apply to your own project
 5. **Progress sequentially** — Each module builds on the previous
 
 ### For Team Workshops
-- Use `Reference_Workshop_Presentation.pdf` for instructor-led sessions
-- Assign Modules 0–1 as pre-work (environment setup)
-- Run Modules 2–3 as Day 1 hands-on labs
-- Run Modules 4–5 as Day 2 (MCP)
-- Run Modules 6–7 as Day 3 (Agents)
+| Format | Duration | Modules |
+|--------|----------|---------|
+| **Full Day** | 6 hours | 0-7 |
+| **Two Half-Days** | 3h × 2 | Day 1: 0-3, Day 2: 4-7 |
+| **Beginner Track** | 3.5 hours | 0-3 |
+| **Advanced Track** | 4.5 hours | 4-7 |
+
+- Use `references/workshop_presentation/` for instructor-led sessions
+- Assign Modules 0–1 as pre-work
+- Run hands-on labs in pairs
 - Reference guides for deep-dive sessions
 
-### For Reference
-- Keep reference guides bookmarked for extensibility work
-- Use Module 3's "Quick Reference" for configuration file locations
-- Module 0 troubleshooting guide for local LLM issues
+### For Reference & Customization
+- **Examples**: Copy `examples/project-template/` to new projects
+- **Skills**: Adapt `examples/skill-examples/` for your workflows
+- **Hooks**: Customize `examples/project-template/.claude/hooks/`
+- **Subagents**: Extend `examples/project-template/.claude/subagents/`
 
 ---
 
@@ -163,12 +216,15 @@ After completing Module 3, your project should have:
 ```
 your-project/
 ├── .claude/
-│   ├── rules/           # Path-scoped rules
-│   ├── skills/          # Project-scoped skills
-│   ├── settings.json    # Project settings
-│   └── CLAUDE.md        # Project instructions (from PROJECT.CLAUDE.md)
-├── PERSONAL.CLAUDE.local.md  # Your local overrides (gitignored)
-└── .gitignore           # Ensure PERSONAL.CLAUDE.local.md is ignored
+│   ├── rules/           # Path-scoped rules (committed)
+│   ├── skills/          # Project skills (committed)
+│   ├── hooks/           # Custom hooks (committed)
+│   ├── subagents/       # Subagent definitions (committed)
+│   ├── settings.json    # Project settings (committed)
+│   ├── CLAUDE.md        # Project instructions (committed)
+│   └── memory/          # Auto-memory (gitignored)
+├── PERSONAL.CLAUDE.local.md  # Local overrides (gitignored)
+└── .gitignore           # Ignore local files
 ```
 
 ---
@@ -190,6 +246,12 @@ fcc start
 
 # Check FCC status
 fcc status
+
+# List MCP servers
+claude mcp list
+
+# List subagents
+claude subagent list
 ```
 
 ---
@@ -199,22 +261,43 @@ fcc status
 - [Claude Code Documentation](https://docs.anthropic.com/claude-code)
 - [Model Context Protocol Spec](https://modelcontextprotocol.io)
 - [Anthropic API Reference](https://docs.anthropic.com/api)
+- [MCP Servers Registry](https://github.com/modelcontextprotocol/servers)
 
 ---
 
 ## 🤝 Contributing
 
-This is a training curriculum — contributions welcome for:
-- Typos/clarifications in lab instructions
-- Additional troubleshooting cases
-- New skill examples
-- Updated version compatibility notes
+We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+
+### Quick Contribution Guide
+1. Fork → Create feature branch → Make changes
+2. Run `make test` to verify
+3. Open PR with descriptive title
+4. Follow PR template
+
+### Contribution Types
+- 🐛 Bug fixes (typos, broken links, incorrect steps)
+- 📝 Content updates (version bumps, new procedures)
+- 🆕 New modules (propose via issue template)
+- 🔧 Tooling improvements (scripts, CI, automation)
+- 📚 Examples (skill templates, project templates)
+- 🌐 Translations (future)
 
 ---
 
 ## 📄 License
 
-Internal training materials. Check with your organization for distribution permissions.
+This project is licensed under the MIT License - see [LICENSE](LICENSE) for details.
+
+> **Note:** The PDF training materials may have separate licensing. Check with your organization for distribution permissions.
+
+---
+
+## 🙏 Acknowledgments
+
+- Anthropic for [Claude Code](https://docs.anthropic.com/claude-code)
+- Model Context Protocol community
+- All contributors who improve this curriculum
 
 ---
 

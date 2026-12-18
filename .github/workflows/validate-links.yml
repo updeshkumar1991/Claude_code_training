@@ -1,0 +1,108 @@
+name: Validate Links
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'  # Weekly on Monday 6 AM UTC
+
+permissions:
+  contents: read
+
+jobs:
+  validate-links:
+    name: Check Links
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          pip install --quiet requests pyyaml
+
+      - name: Check links
+        run: |
+          python3 scripts/check_links.py --verbose --timeout 15 --workers 20
+
+      - name: Upload results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: broken-links-report
+          path: |
+            /tmp/broken-links.txt
+          retention-days: 7
+
+  validate-structure:
+    name: Validate Structure
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify directory structure
+        run: |
+          make structure
+
+      - name: Verify curriculum index
+        run: |
+          python3 scripts/generate_catalog.py --format json > /dev/null
+          echo "Curriculum index valid"
+
+      - name: Check for required files
+        run: |
+          required_files=(
+            "README.md"
+            "LICENSE"
+            "CONTRIBUTING.md"
+            "CODE_OF_CONDUCT.md"
+            "CHANGELOG.md"
+            "Makefile"
+            "curriculum/index.yaml"
+            ".gitignore"
+            ".editorconfig"
+          )
+          for file in "${required_files[@]}"; do
+            if [[ ! -f "$file" ]]; then
+              echo "Missing required file: $file"
+              exit 1
+            fi
+          done
+          echo "All required files present"
+
+  lint-scripts:
+    name: Lint Scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+
+      - name: Lint shell scripts
+        run: |
+          find scripts -name "*.sh" -exec shellcheck {} \;
+          find examples -name "*.sh" -exec shellcheck {} \;
+
+      - name: Check Python syntax
+        run: |
+          python3 -m py_compile scripts/*.py

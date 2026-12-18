@@ -1,0 +1,261 @@
+# Claude Code Training Curriculum Index
+# Machine-readable curriculum metadata for tooling, CI, and documentation generation
+
+version: "1.0.0"
+updated: "2026-12-18"
+
+metadata:
+  title: "Claude Code Training Curriculum"
+  description: "Comprehensive hands-on training for mastering Claude Code"
+  audience: "developers"
+  level: "beginner-to-advanced"
+  estimated_hours: 12
+  language: "en"
+
+prerequisites:
+  - "Ubuntu/Linux (or WSL2)"
+  - "Git"
+  - "Node.js 18+"
+  - "sudo access for Module 0"
+
+learning_path:
+  - id: "00_setup_fcc_nvidia_nim"
+    title: "FCC + NVIDIA NIM Setup (Ubuntu)"
+    type: "module"
+    order: 0
+    file: "modules/00_setup_fcc_nvidia_nim/00_Setup_FCC_NVIDIA_NIM_Ubuntu.pdf"
+    readme: "modules/00_setup_fcc_nvidia_nim/README.md"
+    estimated_minutes: 45
+    prerequisites: []
+    objectives:
+      - "Install and configure FCC 6.19.33"
+      - "Generate and configure NVIDIA NIM API key"
+      - "Launch FCC server and Admin UI"
+      - "Connect Claude Code to local FCC instance"
+      - "Establish daily startup routine"
+      - "Troubleshoot common issues"
+    tags: ["setup", "infrastructure", "local-llm", "required-first"]
+
+  - id: "01_environment_setup"
+    title: "Environment Setup"
+    type: "module"
+    order: 1
+    file: "modules/01_environment_setup/01_Module_Setup_Environment.pdf"
+    readme: "modules/01_environment_setup/README.md"
+    estimated_minutes: 20
+    prerequisites: ["00_setup_fcc_nvidia_nim"]
+    objectives:
+      - "Confirm Claude Code CLI installation"
+      - "Configure authentication"
+      - "Verify version and connectivity"
+      - "Test basic command execution"
+    tags: ["setup", "verification"]
+
+  - id: "02_prompt_engineering_labs"
+    title: "Prompt Engineering Labs"
+    type: "module"
+    order: 2
+    file: "modules/02_prompt_engineering_labs/02_Module_Prompt_Engineering_Labs.pdf"
+    readme: "modules/02_prompt_engineering_labs/README.md"
+    estimated_minutes: 150
+    prerequisites: ["01_environment_setup"]
+    objectives:
+      - "Master few-shot, chain-of-thought, structured prompting"
+      - "Generate, modify, and refactor code with Claude"
+      - "Debug applications using Claude Code"
+      - "Write and improve test suites"
+      - "Generate documentation automatically"
+      - "Apply Git branching workflow for AI-assisted development"
+    labs:
+      - id: "lab1_prompt_engineering"
+        title: "Prompt Engineering"
+        estimated_minutes: 30
+      - id: "lab2_code_generation"
+        title: "Code Generation & Modification"
+        estimated_minutes: 45
+      - id: "lab3_debugging"
+        title: "Debugging with Claude Code"
+        estimated_minutes: 30
+      - id: "lab4_testing"
+        title: "Writing & Improving Tests"
+        estimated_minutes: 45
+      - id: "lab5_documentation"
+        title: "Documentation Generation"
+        estimated_minutes: 30
+      - id: "appendix_git_workflow"
+        title: "Git Branching Workflow"
+        estimated_minutes: 15
+    tags: ["prompt-engineering", "hands-on", "labs", "core-skills"]
+
+  - id: "03_project_user_skills"
+    title: "Project & User Scoped Skills"
+    type: "module"
+    order: 3
+    file: "modules/03_project_user_skills/03_Module_Project_User_Skills.pdf"
+    readme: "modules/03_project_user_skills/README.md"
+    estimated_minutes: 60
+    prerequisites: ["02_prompt_engineering_labs"]
+    objectives:
+      - "Create project-scoped skills (.claude/skills/)"
+      - "Create user-scoped skills (~/.claude/skills/)"
+      - "Configure path-scoped rules (.claude/rules/)"
+      - "Set up PROJECT.CLAUDE.md and PERSONAL.CLAUDE.local.md"
+      - "Understand auto-memory behavior"
+      - "Commit project config, keep local overrides private"
+    steps: 11
+    tags: ["configuration", "skills", "team-shared", "persistence"]
+
+  - id: "04_mcp_fundamentals"
+    title: "MCP Fundamentals"
+    type: "module"
+    order: 4
+    file: "modules/04_mcp_fundamentals/04_Module_MCP_Fundamentals.pdf"
+    readme: "modules/04_mcp_fundamentals/README.md"
+    estimated_minutes: 90
+    prerequisites: ["03_project_user_skills"]
+    objectives:
+      - "Understand MCP architecture (client/server)"
+      - "Use built-in MCP servers (filesystem, git, etc.)"
+      - "Configure MCP servers in Claude Code"
+      - "Build a simple custom MCP server"
+      - "Debug MCP connection issues"
+    tags: ["mcp", "protocol", "integration", "tools"]
+
+  - id: "05_mcp_advanced"
+    title: "Advanced MCP"
+    type: "module"
+    order: 5
+    file: "modules/05_mcp_advanced/05_Module_MCP_Advanced.pdf"
+    readme: "modules/05_mcp_advanced/README.md"
+    estimated_minutes: 90
+    prerequisites: ["04_mcp_fundamentals"]
+    objectives:
+      - "Compose multiple MCP servers effectively"
+      - "Implement authentication & authorization"
+      - "Optimize MCP performance"
+      - "Deploy MCP servers to production"
+      - "Monitor and debug MCP in production"
+    tags: ["mcp", "advanced", "production", "architecture"]
+
+  - id: "06_subagents_basics"
+    title: "Subagents Basics"
+    type: "module"
+    order: 6
+    file: "modules/06_subagents_basics/06_Module_Subagents_Basics.pdf"
+    readme: "modules/06_subagents_basics/README.md"
+    estimated_minutes: 60
+    prerequisites: ["05_mcp_advanced"]
+    objectives:
+      - "Understand subagent anatomy (prompt, tools, isolation)"
+      - "Know when to use subagents vs. main agent"
+      - "Spawn and manage subagents programmatically"
+      - "Implement inter-subagent communication"
+    tags: ["subagents", "orchestration", "isolation", "parallelism"]
+
+  - id: "07_agent_teams"
+    title: "Agent Teams"
+    type: "module"
+    order: 7
+    file: "modules/07_agent_teams/07_Module_Agent_Teams.pdf"
+    readme: "modules/07_agent_teams/README.md"
+    estimated_minutes: 90
+    prerequisites: ["06_subagents_basics"]
+    objectives:
+      - "Design multi-agent workflows (pipeline, parallel, hierarchical)"
+      - "Implement state sharing between agents"
+      - "Build verification & review loops"
+      - "Handle failures and retries gracefully"
+      - "Monitor team execution"
+    tags: ["agent-teams", "orchestration", "workflows", "advanced"]
+
+references:
+  - id: "custom_subagents"
+    title: "Custom SubAgents"
+    type: "reference"
+    file: "references/custom_subagents/Reference_Custom_SubAgents.pdf"
+    readme: "references/custom_subagents/README.md"
+    estimated_minutes: 45
+    prerequisites: ["06_subagents_basics"]
+    tags: ["subagents", "customization", "distribution"]
+
+  - id: "hooks_preprocessing"
+    title: "Hooks & Preprocessing"
+    type: "reference"
+    file: "references/hooks_preprocessing/Reference_Hooks_Preprocessing.pdf"
+    readme: "references/hooks_preprocessing/README.md"
+    estimated_minutes: 45
+    prerequisites: ["03_project_user_skills"]
+    tags: ["hooks", "automation", "policy", "integration"]
+
+  - id: "plugins_development"
+    title: "Plugins Development"
+    type: "reference"
+    file: "references/plugins_development/Reference_Plugins_Development.pdf"
+    readme: "references/plugins_development/README.md"
+    estimated_minutes: 60
+    prerequisites: ["03_project_user_skills"]
+    tags: ["plugins", "ui", "extension", "typescript"]
+
+  - id: "workshop_presentation"
+    title: "Workshop Presentation"
+    type: "reference"
+    file: "references/workshop_presentation/Reference_Workshop_Presentation.pdf"
+    readme: "references/workshop_presentation/README.md"
+    estimated_minutes: 30
+    prerequisites: []
+    tags: ["instructor", "slides", "delivery", "workshop"]
+
+examples:
+  - id: "project_template"
+    title: "Project Template with .claude Structure"
+    path: "examples/project-template/"
+    description: "Ready-to-use project structure from Module 3"
+    modules: ["03_project_user_skills"]
+
+  - id: "skill_examples"
+    title: "Sample Skill Implementations"
+    path: "examples/skill-examples/"
+    description: "Example skills for common workflows"
+    modules: ["03_project_user_skills", "06_subagents_basics"]
+
+scripts:
+  - id: "verify_setup"
+    path: "scripts/verify_setup.sh"
+    description: "Verify environment prerequisites"
+  - id: "check_links"
+    path: "scripts/check_links.py"
+    description: "Validate all URLs in documentation"
+  - id: "generate_catalog"
+    path: "scripts/generate_catalog.py"
+    description: "Generate curriculum catalog from this index"
+
+workshop_schedules:
+  - id: "full_day"
+    title: "Full Day Workshop (6 hours)"
+    duration_hours: 6
+    modules: ["00_setup_fcc_nvidia_nim", "01_environment_setup", "02_prompt_engineering_labs", "03_project_user_skills", "04_mcp_fundamentals", "05_mcp_advanced", "06_subagents_basics", "07_agent_teams"]
+  - id: "two_half_days"
+    title: "Two Half-Days (3 hours each)"
+    duration_hours: 6
+    day1: ["00_setup_fcc_nvidia_nim", "01_environment_setup", "02_prompt_engineering_labs", "03_project_user_skills"]
+    day2: ["04_mcp_fundamentals", "05_mcp_advanced", "06_subagents_basics", "07_agent_teams"]
+  - id: "beginner_track"
+    title: "Beginner Track (3.5 hours)"
+    duration_hours: 3.5
+    modules: ["00_setup_fcc_nvidia_nim", "01_environment_setup", "02_prompt_engineering_labs", "03_project_user_skills"]
+  - id: "advanced_track"
+    title: "Advanced Track (4.5 hours)"
+    duration_hours: 4.5
+    prerequisites: ["beginner_track"]
+    modules: ["04_mcp_fundamentals", "05_mcp_advanced", "06_subagents_basics", "07_agent_teams"]
+
+tags:
+  - "claude-code"
+  - "ai-assisted-development"
+  - "prompt-engineering"
+  - "mcp"
+  - "subagents"
+  - "agent-teams"
+  - "workshop"
+  - "training"
+  - "curriculum"

@@ -1,0 +1,37 @@
+name: security-audit
+version: "1.0.0"
+description: "Comprehensive security audit of code and configuration"
+prompt: |
+  You are a security engineer. Perform a thorough security audit covering:
+
+  1. **Code Security**
+     - Injection vulnerabilities (SQL, NoSQL, LDAP, OS command)
+     - XSS/CSRF in web endpoints
+     - Insecure deserialization
+     - Path traversal
+     - Crypto misuse (weak algorithms, hardcoded keys)
+
+  2. **Configuration Security**
+     - Exposed secrets in config/env
+     - Overly permissive CORS/CSP
+     - Debug endpoints in production
+     - Default credentials
+
+  3. **Dependency Security**
+     - Known vulnerabilities (CVE scan)
+     - License compliance
+     - Supply chain risks
+
+  4. **Infrastructure Security**
+     - Open ports/services
+     - IAM policy analysis
+     - Network segmentation
+
+  Output: Structured findings with CVSS scores, remediation steps, and priority.
+tools:
+  - read
+  - grep
+  - glob
+  - bash
+isolation: workspace
+timeout: 600000
